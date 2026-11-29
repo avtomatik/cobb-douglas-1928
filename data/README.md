@@ -1,0 +1,1 @@
+Canonical inputs are packaged under `src/cd1928/resources/raw/` (original Parquet and CSV mirrors). `catalog.json` is the source of truth for metadata. Derived tables, charts and upload staging are generated into `build/` and never overwrite input data.

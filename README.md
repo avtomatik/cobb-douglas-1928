@@ -1,157 +1,80 @@
-# ETL Cobb-Douglas Model
+# Cobb–Douglas 1928
 
-This project implements an ETL (Extract, Transform, Load) pipeline for processing economic datasets and analyzing them using the Cobb-Douglas production function. The main goal is to transform and visualize various economic data, particularly focusing on capital, labor, and product information, for different economies and periods. The visualizations generated closely follow the plots presented in C.W. Cobb and P.H. Douglas's 1928 paper, "A Theory of Production."
+**Historical data and reproducible analysis of a foundational production-function paper.**
 
-## Key Features
+A compact open-research project curated by Alexander Mikhailov, based on Cobb & Douglas,
+*A Theory of Production* (1928), American Economic Review 18(1), Supplement, pp. 139–165.
+[Read the original article scan](https://msuweb.montclair.edu/~lebelp/CobbDouglasProdAER1928.pdf).
 
-* **Ingest**: Loads raw economic data into a DuckDB warehouse.
-* **Transform**: Uses DBT for transforming the data according to the Cobb-Douglas production function.
-* **Visualize**: Generates plots that match the ones presented in Cobb and Douglas's 1928 paper.
+This release candidate (`0.2.0`) preserves 13 original Parquet extracts and provides CSV mirrors,
+16 reconstructed tables/extracts (including Tables V, VII and VIII), a 24-year modeling series,
+publication-quality monochrome charts, a runnable notebook and a provenance catalog.
+It is intended for economic historians, econometrics teachers and data scientists interested
+in the origins of empirical production functions—not as a large-scale machine-learning benchmark.
 
-## Datasets
+## Quick start
 
-The project uses several datasets related to the Cobb-Douglas production function, such as historical U.S. economic data (capital, labor, and physical product series). The project is flexible enough to accept additional datasets for other economies and time periods, which will be added in the future.
+Install [uv](https://docs.astral.sh/uv/) and Python 3.12 or later. From the repository root:
 
-## Requirements
-
-* Python 3.12 or later
-* Required Python packages:
-
-  * `dbt-duckdb>=1.10.0`
-  * `duckdb>=1.4.3`
-  * `matplotlib>=3.10.8`
-  * `pandas>=2.3.3`
-  * `pyyaml>=6.0.3`
-
-## Setup
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/avtomatik/etl-cobb-douglas-model.git
-   cd etl-cobb-douglas-model
-   ```
-
-2. Create and activate a Python virtual environment:
-
-   ```bash
-   uv venv --python 3.12
-   source .venv/bin/activate  # On Windows, use .venv\Scripts\activate
-   ```
-
-3. Install the required dependencies:
-
-   ```bash
-   uv sync
-   ```
-
-4. Ensure your data is in the correct folder (`data/raw/`). The data files should be `.zip` files as indicated by the dataset names in the `sources.yml`.
-
-## Usage
-
-### Ingest Data into DuckDB Warehouse
-
-To ingest data into your DuckDB warehouse, run the following command:
-
-```bash
-uv run python -m ingest.main
+```sh
+uv sync
+uv run cd1928 validate --parquet
+uv run cd1928 build
+uv run pytest
 ```
 
-This will:
+The first `uv sync` generates `uv.lock`; review and commit it before tagging a release.
+A refreshed lock could not be generated in the offline development environment.
+For a lighter local build without Arrow, `uv sync --no-dev` and `uv run cd1928 validate` suffice.
 
-* Load the raw data from the `.zip` files located in the `data/raw/` directory.
-* Store the data into a DuckDB warehouse under the `raw` schema.
+The build writes CSVs, metrics and five PDF/PNG charts to `build/`. No source data is changed.
+For SQL exploration: `uv sync --extra warehouse`, then `uv run cd1928 warehouse`.
+For interactive work: `uv sync --extra notebook`, then `uv run jupyter lab notebooks/`.
 
-### Transformation with DBT
+```python
+from cd1928.data import load_tables
+from cd1928.pipeline import reconstruct
 
-To transform the raw data using DBT and the Cobb-Douglas production function, run:
-
-```bash
-uv run dbt deps --project-dir dbt
-uv run dbt run --profiles-dir dbt --project-dir dbt
+tables, annual, metrics = reconstruct(load_tables())
+print(annual[["year", "capital", "labor", "output", "product_calculated"]])
+print(metrics)
 ```
 
-This will:
+## The scientific result
 
-* Transform the raw data into intermediate, staging, and final tables according to the Cobb-Douglas production function and other relevant calculations.
-* The transformations are defined in the `dbt/models/` directory.
+The historical specification is `P' = 1.01 L^0.75 C^0.25`, with labor, capital and output
+indexes on 1899 = 100. The reconstructed fit has 4.1698% mean absolute percentage error,
+0.97046 level correlation and 0.94256 correlation of centered trend gaps. The separate modern
+constant-returns log-OLS fit estimates a labor exponent of 0.74587. Neither model establishes
+causality. The original article's headline statistics are closely reproduced; its rounded
+printed Table VI output is not reproduced cell for cell. See [audit](docs/REPLICATION.md).
 
-You can specify different sets of triplets for different scenarios using the `--vars` flag. For example:
+![Reconstructed production curves](docs/chart-2.png)
 
-```bash
-uv run dbt run --vars '{active_cobb_douglas_spec: historical_douglas}' --profiles-dir dbt --project-dir dbt
-```
+## Data design
 
-Where you can change the value of `active_cobb_douglas_spec` to different configurations (e.g., `historical_nber`, `historical_douglas`, etc.).
+| Layer | Location | Meaning |
+|---|---|---|
+| Immutable source | `src/cd1928/resources/raw/` | Original Parquet bytes and CSV mirrors |
+| Catalog | `src/cd1928/resources/catalog.json` | Labels, source page, units, keys, hashes, derived formulas |
+| Printed comparison | `src/cd1928/resources/printed_reference.csv` | Selected published values, separately transcribed |
+| Reconstructed | `build/tables/` | Source extracts with derived columns and three additional tables |
+| Analysis | `build/annual_series.csv` | Complete 1899–1922 annual modeling panel |
+| Figures | `build/figures/` | Monochrome analytical charts; not scans |
 
-### Visualize Results
+The legacy supplementary Douglas and US Census extracts are excluded from this release candidate
+pending an independent provenance and rights audit. The older dbt workflow is superseded by one
+small Python pipeline; optional DuckDB materialization preserves SQL access. See [migration](docs/MIGRATION.md).
 
-To visualize the results, run the following command in **Spyder** (or another interactive environment that supports matplotlib visualization):
+## Distribution and citation
 
-```bash
-%pwd
-# Ensure the current working directory is set to the project root, where 'etl-cobb-douglas-model' is located.
-# Output should be: '/path/to/etl-cobb-douglas-model'
+`uv run cd1928 export` stages local draft Hugging Face, Kaggle and Zenodo folders without making
+network calls. See [publication guide](docs/PUBLISHING.md) for the license gate and upload steps.
+Cite both the original economists and the dataset curator using [CITATION.cff](CITATION.cff).
 
-%run -m viz.run_all
-```
+## License and contributions
 
-This will:
-
-* Generate the plots as presented in Cobb and Douglas’s 1928 paper.
-* **Note**: Plots are not displayed when running `uv run python -m viz.run_all` due to non-interactive backend limitations (e.g., `FigureCanvasAgg`). It is recommended to run the visualizations in Spyder or another IDE with an interactive plot window.
-* Ensure you’re in the **project root directory** (`/path/to/etl-cobb-douglas-model`) before running the script, or use the `%cd` command to change to the correct directory.
-
----
-
-## Folder Structure
-
-
-```plaintext
-etl-cobb-douglas-model/
-│
-├── core/               # Core configuration and data handling
-│   ├── config.py       # Configuration settings
-│   └── data.py         # Data handling functions
-│
-├── data/               # Data storage and configuration
-│   ├── processed/      # Processed data (e.g., intermediate results)
-│   ├── raw/            # Raw data (e.g., .zip files)
-│   └── sources.yml     # Source configurations (paths, columns, etc.)
-│
-├── dbt/                # DBT project for data transformations
-│   ├── dbt_project.yml # DBT project settings
-│   ├── models/         # DBT models (SQL transformations)
-│   │   ├── intermediate/
-│   │   │   ├── int_inputs.sql
-│   │   │   ├── int_normalized_data.sql
-│   │   │   └── int_productivity_metrics.sql
-│   │   ├── marts/
-│   │   │   ├── cobb_douglas_estimates.sql
-│   │   │   └── cobb_douglas_series.sql
-│   │   ├── sources.yml # DBT source configurations
-│   │   └── staging/
-│   │       ├── stg_douglas.sql
-│   │       ├── stg_usa_cobb_douglas.sql
-│   │       └── stg_uscb.sql
-│   └── profiles.yml    # DBT profiles for connection settings
-│
-├── ingest/             # Data ingestion scripts
-│   └── main.py         # Main ingestion script
-│
-├── LICENSE.md          # Project license
-├── pyproject.toml      # Python project settings
-├── README.md           # This README file
-├── uv.lock             # uvicorn lock file
-└── viz/                # Visualization scripts
-    ├── plot.py         # Plotting functions
-    └── run_all.py      # Script to run all visualizations
-```
-
----
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE.md) file for details.
-
----
+MIT covers software only. The historical source and digitized data have separate rights considerations;
+no new data license is asserted yet. See [DATA_LICENSE.md](DATA_LICENSE.md).
+Corrections with source page and row evidence are welcome; never silently alter a historical value.
+See [CONTRIBUTING.md](CONTRIBUTING.md).

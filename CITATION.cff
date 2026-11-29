@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite this dataset/software and the original 1928 article."
+title: "Cobb–Douglas 1928: Historical Data and Replication"
+type: software
+version: 0.2.0
+authors:
+  - family-names: Mikhailov
+    given-names: Alexander
+references:
+  - type: article
+    title: "A Theory of Production"
+    authors:
+      - family-names: Cobb
+        given-names: Charles W.
+      - family-names: Douglas
+        given-names: Paul H.
+    year: 1928
+    journal: American Economic Review
+    volume: 18
+    issue: "1, Supplement"
+    start: 139
+    end: 165
+    url: "https://msuweb.montclair.edu/~lebelp/CobbDouglasProdAER1928.pdf"

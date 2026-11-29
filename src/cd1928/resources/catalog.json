@@ -1,0 +1,636 @@
+{
+  "schema_version": 1,
+  "citation": "Cobb, Charles W., and Paul H. Douglas (1928). A Theory of Production. American Economic Review 18(1), Supplement, 139–165.",
+  "source_url": "https://msuweb.montclair.edu/~lebelp/CobbDouglasProdAER1928.pdf",
+  "license_status": "Pending owner confirmation; code MIT only",
+  "tables": [
+    {
+      "id": "p140_capital_components_partial",
+      "page": 140,
+      "title": "Page 140: partial capital components",
+      "parquet": "p140_capital_components_partial.parquet",
+      "csv": "p140_capital_components_partial.csv",
+      "sha256": "e8244072469cca1bf16821192f9ae52e99421f14473c838c6bd86b54d9f8e7dd",
+      "csv_sha256": "88a7b665064aff1b3c6b7eb698458edc9e11565d547b5930a0e0ec95e613c64e",
+      "rows": 4,
+      "year_min": 1889,
+      "year_max": 1922,
+      "columns": [
+        {
+          "name": "year",
+          "label": "Year",
+          "kind": "key",
+          "dtype": "integer",
+          "nullable": false,
+          "unit": "year"
+        },
+        {
+          "name": "buildings_value_musd",
+          "label": "Value of Factory Buildings (in millions of dollars)",
+          "series_id": "cd.p140.s01",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": true,
+          "unit": "million USD"
+        },
+        {
+          "name": "buildings_pct_total_capital",
+          "label": "Percentage of Manufacturing Capital",
+          "series_id": "cd.p140.s02",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": true,
+          "unit": "percent"
+        },
+        {
+          "name": "machinery_value_musd",
+          "label": "Value of Machinery, Implements and Equipment (in millions of dollars)",
+          "series_id": "cd.p140.s03",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "million USD"
+        },
+        {
+          "name": "machinery_pct_total_capital",
+          "label": "Percentage of Total Manufacturing Capital",
+          "series_id": "cd.p140.s04",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "percent"
+        }
+      ]
+    },
+    {
+      "id": "p142_t01_capital_components",
+      "page": 142,
+      "title": "Table I: Estimated values of manufacturing buildings and machinery, tools and equipment and percentages which they formed of total manufacturing capital, 1879–1922",
+      "parquet": "p142_t01_capital_components.parquet",
+      "csv": "p142_t01_capital_components.csv",
+      "sha256": "08f7bbfd65f3c37b36c2fbab770a7201d03a9236737b26f03436df8f8afd43bb",
+      "csv_sha256": "6f3fe4824589d2a0a75553d0e6e028b2cd8ab590ff734fe10f7c1df9cad4c212",
+      "rows": 8,
+      "year_min": 1879,
+      "year_max": 1922,
+      "columns": [
+        {
+          "name": "year",
+          "label": "Year",
+          "kind": "key",
+          "dtype": "integer",
+          "nullable": false,
+          "unit": "year"
+        },
+        {
+          "name": "buildings_pct_total_capital",
+          "label": "Percentage of Total Manufacturing Capital - Buildings",
+          "series_id": "cd.t01.s01",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "percent"
+        },
+        {
+          "name": "machinery_pct_total_capital",
+          "label": "Percentage of Total Manufacturing Capital - Machinery and Equipment",
+          "series_id": "cd.t01.s02",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "percent"
+        },
+        {
+          "name": "buildings_value_musd",
+          "label": "Value in Millions of Dollars - Buildings",
+          "series_id": "cd.t01.s03",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "million USD"
+        },
+        {
+          "name": "machinery_value_musd",
+          "label": "Value in Millions of Dollars - Machinery and Equipment",
+          "series_id": "cd.t01.s04",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "million USD"
+        },
+        {
+          "name": "capital_total_musd",
+          "label": "Value in Millions of Dollars - Total (buildings and machinery only)",
+          "series_id": "cd.t01.s05",
+          "kind": "reconstructed",
+          "dtype": "number",
+          "formula": "buildings_value_musd + machinery_value_musd",
+          "unit": "million USD"
+        }
+      ]
+    },
+    {
+      "id": "p144_specified_capital_goods",
+      "page": 144,
+      "title": "Page 144: specified capital goods",
+      "parquet": "p144_specified_capital_goods.parquet",
+      "csv": "p144_specified_capital_goods.csv",
+      "sha256": "67d1c532011ad58318ccc4dea45456a4d5f2cc93363f02bba2b6e25416929307",
+      "csv_sha256": "952b7796d9c227fbd80ea4aa634c9bfee7def84e10342863c3c8679e1cabf079",
+      "rows": 10,
+      "year_min": 1880,
+      "year_max": 1889,
+      "columns": [
+        {
+          "name": "year",
+          "label": "Year",
+          "kind": "key",
+          "dtype": "integer",
+          "nullable": false,
+          "unit": "year"
+        },
+        {
+          "name": "specified_capital_goods_value_musd",
+          "label": "Value of Specified Capital Goods (in millions of dollars)",
+          "series_id": "cd.p144.s01",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "million USD"
+        },
+        {
+          "name": "specified_capital_goods_pct",
+          "label": "Percent of Total Value for Decade",
+          "series_id": "p144_specified_capital_goods.specified_capital_goods_pct",
+          "kind": "reconstructed",
+          "dtype": "number",
+          "formula": "round(100 * specified_capital_goods_value_musd / sum(specified_capital_goods_value_musd), 1)",
+          "unit": "percent"
+        }
+      ]
+    },
+    {
+      "id": "p145_t02_fixed_capital_additions",
+      "page": 145,
+      "title": "Table II: Estimated annual additions to fixed capital in manufacturing together with cumulative total capital as expressed in terms of cost and 1880 prices, 1899–1922",
+      "parquet": "p145_t02_fixed_capital_additions.parquet",
+      "csv": "p145_t02_fixed_capital_additions.csv",
+      "sha256": "3c82db570d30bfb582c4b42591c6a2a9f19c00438ad3a1e02240dd8fb0ebc68a",
+      "csv_sha256": "2fd506357ddecf58aa79a9ae879d3befd1011b570f816e701dd111269e683f28",
+      "rows": 24,
+      "year_min": 1899,
+      "year_max": 1922,
+      "columns": [
+        {
+          "name": "year",
+          "label": "Year",
+          "kind": "key",
+          "dtype": "integer",
+          "nullable": false,
+          "unit": "year"
+        },
+        {
+          "name": "annual_increase_cost_price_musd",
+          "label": "Annual Increase in Terms of Cost Price",
+          "series_id": "cd.t02.s01",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "million USD"
+        },
+        {
+          "name": "cost_index_1880eq100",
+          "label": "Cost Index, 1880=100",
+          "series_id": "cd.t02.s02",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "index points",
+          "base_period": "1880"
+        },
+        {
+          "name": "annual_increase_1880usd_musd",
+          "label": "Annual Increase in Terms of 1880 dollars",
+          "series_id": "cd.t02.s03",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "million USD",
+          "price_basis": "1880 dollars"
+        },
+        {
+          "name": "total_fixed_capital_1880_dollars",
+          "label": "Total Fixed Capital in 1880 dollars",
+          "series_id": "cd.t02.s04",
+          "kind": "reconstructed",
+          "dtype": "number",
+          "formula": "4062 + cumulative sum of annual increases in 1880 prices (million USD)",
+          "unit": "million USD",
+          "price_basis": "1880 dollars"
+        },
+        {
+          "name": "capital_index_1899_100",
+          "label": "Relative Total Capital, 1899=100",
+          "series_id": "cd.t02.s05",
+          "kind": "reconstructed",
+          "dtype": "number",
+          "formula": "round(100 * total / 4449)",
+          "unit": "index points",
+          "base_period": "1899"
+        }
+      ]
+    },
+    {
+      "id": "p146_capital_comparison_ma_us",
+      "page": 146,
+      "title": "Page 146: Massachusetts and United States capital comparison",
+      "parquet": "p146_capital_comparison_ma_us.parquet",
+      "csv": "p146_capital_comparison_ma_us.csv",
+      "sha256": "80f113e228f69295987bd71eb84441bda8d1b5c8e29552f5a6a8d271f88afafc",
+      "csv_sha256": "f93909a5eaba6ac268ba364bc58d8c512cd365f7c518ca617ca1d959ded8e062",
+      "rows": 10,
+      "year_min": 1911,
+      "year_max": 1920,
+      "columns": [
+        {
+          "name": "year",
+          "label": "Year",
+          "kind": "key",
+          "dtype": "integer",
+          "nullable": false,
+          "unit": "year"
+        },
+        {
+          "name": "massachusetts_total_capital_index",
+          "label": "Massachusetts (Total Capital)",
+          "series_id": "cd.p146.s01",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "index points",
+          "base_period": "1910"
+        },
+        {
+          "name": "us_fixed_capital_index",
+          "label": "Estimated for United States (Fixed Capital)",
+          "series_id": "cd.p146.s02",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "index points",
+          "base_period": "1910"
+        }
+      ]
+    },
+    {
+      "id": "p148_t03_employment",
+      "page": 148,
+      "title": "Table III: The probable average number of wage-earners employed in manufacturing 1899–1922",
+      "parquet": "p148_t03_employment.parquet",
+      "csv": "p148_t03_employment.csv",
+      "sha256": "81765f2ae532d4f43b9b0cf35d051b4a103688e5710b4a86da526248891d451c",
+      "csv_sha256": "4d5513797b2779d36a18c2f00c11709d0e41e037a83f578e7f8d6f94768a0dc8",
+      "rows": 24,
+      "year_min": 1899,
+      "year_max": 1922,
+      "columns": [
+        {
+          "name": "year",
+          "label": "Year",
+          "kind": "key",
+          "dtype": "integer",
+          "nullable": false,
+          "unit": "year"
+        },
+        {
+          "name": "employment_thousands",
+          "label": "Average Number Employed (in thousands)",
+          "series_id": "cd.t03.s01",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "thousand persons"
+        },
+        {
+          "name": "employment_index_1899_100",
+          "label": "Relative Number, 1899=100",
+          "series_id": "cd.t03.s02",
+          "kind": "reconstructed",
+          "dtype": "number",
+          "formula": "round(100 * employment / 4713)",
+          "unit": "index points",
+          "base_period": "1899"
+        }
+      ]
+    },
+    {
+      "id": "p149_t04_manufacturing_output_index",
+      "page": 149,
+      "title": "Table IV: Index of physical volume of manufactures in the United States",
+      "parquet": "p149_t04_manufacturing_output_index.parquet",
+      "csv": "p149_t04_manufacturing_output_index.csv",
+      "sha256": "58bb21eddb7d454cc8cdfd4d5c0fb3f767c6cee15f2a69b14d9b63dba8d5ca91",
+      "csv_sha256": "bb56fff23e62c8aa6e12cd0c8d098d058aa1871ce259403290677f4631174303",
+      "rows": 24,
+      "year_min": 1899,
+      "year_max": 1922,
+      "columns": [
+        {
+          "name": "year",
+          "label": "Year",
+          "kind": "key",
+          "dtype": "integer",
+          "nullable": false,
+          "unit": "year"
+        },
+        {
+          "name": "manufacturing_output_index",
+          "label": "Index of Manufactures",
+          "series_id": "cd.t04.s01",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "index points",
+          "base_period": "1899"
+        }
+      ]
+    },
+    {
+      "id": "p152_t06_business_annals",
+      "page": 152,
+      "title": "Table VI: Relation between calculated product (1.01 L^0.75 C^0.25) and recorded product",
+      "parquet": "p152_t06_business_annals.parquet",
+      "csv": "p152_t06_business_annals.csv",
+      "sha256": "4911e3f87a7e706f9f5473a4e2206b132b944d3e1a5ba8ca8bf71aeb3b7dc42b",
+      "csv_sha256": "265c02c59f9ddbf2a3128acfdeb47f771a1222a1f89aee86ac6bc752278518f0",
+      "rows": 24,
+      "year_min": 1899,
+      "year_max": 1922,
+      "columns": [
+        {
+          "name": "year",
+          "label": "Year",
+          "kind": "key",
+          "dtype": "integer",
+          "nullable": false,
+          "unit": "year"
+        },
+        {
+          "name": "business_annals_note",
+          "label": "Business Annals",
+          "series_id": "cd.t06.s01",
+          "kind": "transcribed",
+          "dtype": "string",
+          "nullable": false,
+          "unit": "not applicable (text)"
+        },
+        {
+          "name": "product_calculated",
+          "label": "Product Calculated",
+          "series_id": "p152_t06_business_annals.product_calculated",
+          "kind": "reconstructed",
+          "dtype": "number",
+          "formula": "1.01 * L^0.75 * C^0.25; rounded source indexes, unrounded calculation",
+          "unit": "index points",
+          "base_period": "1899"
+        },
+        {
+          "name": "product_recorded",
+          "label": "Product Recorded",
+          "series_id": "p152_t06_business_annals.product_recorded",
+          "kind": "reconstructed",
+          "dtype": "number",
+          "formula": "Table IV output index",
+          "unit": "index points",
+          "base_period": "1899"
+        },
+        {
+          "name": "product_pct_deviation",
+          "label": "Percent Deviation",
+          "series_id": "p152_t06_business_annals.product_pct_deviation",
+          "kind": "reconstructed",
+          "dtype": "number",
+          "formula": "100 * (recorded - calculated) / recorded",
+          "unit": "percent"
+        }
+      ]
+    },
+    {
+      "id": "p161_labor_productivity",
+      "page": 161,
+      "title": "Page 161: relative physical productivity of labor",
+      "parquet": "p161_labor_productivity.parquet",
+      "csv": "p161_labor_productivity.csv",
+      "sha256": "4ec15b0fb4b54c233f9fdea4169e8139c89c80d45899c17280f3ba6941ac98ba",
+      "csv_sha256": "55e35e84c8dc2b52506bba9cab69ae09c46b8ccf2e9b2ca5737830c77b6236bc",
+      "rows": 24,
+      "year_min": 1899,
+      "year_max": 1922,
+      "columns": [
+        {
+          "name": "year",
+          "label": "Year",
+          "kind": "key",
+          "dtype": "integer",
+          "nullable": false,
+          "unit": "year"
+        },
+        {
+          "name": "labor_productivity_index_1899eq100",
+          "label": "Relative physical productivity of labor (1899=100)",
+          "series_id": "cd.p161.s01",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "index points",
+          "base_period": "1899"
+        }
+      ]
+    },
+    {
+      "id": "p162_t09_value_product_prices",
+      "page": 162,
+      "title": "Table IX: Relative value product of manufactured goods and total value product of manufacturing 1899–1922, 1899=100",
+      "parquet": "p162_t09_value_product_prices.parquet",
+      "csv": "p162_t09_value_product_prices.csv",
+      "sha256": "898123f84425c5bd818f2e4f5d291c36316522c45c8350926b15cf336ad4b443",
+      "csv_sha256": "408e2559cb08e13d47453dd66fe6588a32c02394ea8a2efcf508035d75bf1b5e",
+      "rows": 24,
+      "year_min": 1899,
+      "year_max": 1922,
+      "columns": [
+        {
+          "name": "year",
+          "label": "Year",
+          "kind": "key",
+          "dtype": "integer",
+          "nullable": false,
+          "unit": "year"
+        },
+        {
+          "name": "price_mfg_index",
+          "label": "Price of all Manufacturing Commodities",
+          "series_id": "cd.t09.s01",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "index points",
+          "base_period": "1899"
+        },
+        {
+          "name": "price_all_commodities_index",
+          "label": "All Commodity Index",
+          "series_id": "cd.t09.s02",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "index points",
+          "base_period": "1899"
+        },
+        {
+          "name": "price_ratio_mfg_to_all_index",
+          "label": "Ratio Manufacturing Commodities to all Commodities",
+          "series_id": "cd.t09.s03",
+          "kind": "reconstructed",
+          "dtype": "number",
+          "formula": "round(100 * manufacturing price index / all commodity index)",
+          "unit": "index points",
+          "base_period": "1899"
+        },
+        {
+          "name": "value_product_total_index",
+          "label": "Total Value Product",
+          "series_id": "cd.t09.s04",
+          "kind": "reconstructed",
+          "dtype": "number",
+          "formula": "round(output * price ratio / 100)",
+          "unit": "index points",
+          "base_period": "1899"
+        }
+      ]
+    },
+    {
+      "id": "p163_t10_value_productivity_per_labor",
+      "page": 163,
+      "title": "Table X: Relative value productivity per unit labor 1899–1922",
+      "parquet": "p163_t10_value_productivity_per_labor.parquet",
+      "csv": "p163_t10_value_productivity_per_labor.csv",
+      "sha256": "33392631d853851c4e1452e39b5643cbdc78212ce66017dcace03b3c77d82fc8",
+      "csv_sha256": "85a50c7fdcc604e06543498b873d2314a2f68697853918f1b78dd629dcee307e",
+      "rows": 24,
+      "year_min": 1899,
+      "year_max": 1922,
+      "columns": [
+        {
+          "name": "year",
+          "label": "Year",
+          "kind": "key",
+          "dtype": "integer",
+          "nullable": false,
+          "unit": "year"
+        },
+        {
+          "name": "value_product_per_worker_index",
+          "label": "Relative Value Productivity per Unit of Labor",
+          "series_id": "cd.t10.s01",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "index points",
+          "base_period": "1899–1908 mean"
+        }
+      ]
+    },
+    {
+      "id": "p163_fn37_wages_share_value_added",
+      "page": 163,
+      "title": "Page 163, footnote 37: estimated net value product and the share thereof going to the employees",
+      "parquet": "p163_fn37_wages_share_value_added.parquet",
+      "csv": "p163_fn37_wages_share_value_added.csv",
+      "sha256": "f8c1878f8a2ec03d49f069044681f16c3c1930fe81b2b78593c290c05dbe6889",
+      "csv_sha256": "432a0e10dfd07e92b08e054b3c6ae8a48a8bc2a96eaa89d6b6b6bfbe82739ebd",
+      "rows": 10,
+      "year_min": 1909,
+      "year_max": 1918,
+      "columns": [
+        {
+          "name": "year",
+          "label": "Year",
+          "kind": "key",
+          "dtype": "integer",
+          "nullable": false,
+          "unit": "year"
+        },
+        {
+          "name": "wages_share_value_added_pct",
+          "label": "Per cent of net value product going to the employees",
+          "series_id": "cd.fn37.s01",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "percent"
+        }
+      ]
+    },
+    {
+      "id": "p164_t11_productivity_vs_wages",
+      "page": 164,
+      "title": "Table XI: Relative movement in manufacturing of imputed value product per worker and real wages (1899–1922), 1899–1908=100",
+      "parquet": "p164_t11_productivity_vs_wages.parquet",
+      "csv": "p164_t11_productivity_vs_wages.csv",
+      "sha256": "8e204ece494d349e7c4804b02d1596bc47735e941340157ac245a9e1601411f6",
+      "csv_sha256": "8705a23d50fa3ac98c8b0ae4d50da504a02bfce05ff1f7ef229d52097bf172cc",
+      "rows": 24,
+      "year_min": 1899,
+      "year_max": 1922,
+      "columns": [
+        {
+          "name": "year",
+          "label": "Year",
+          "kind": "key",
+          "dtype": "integer",
+          "nullable": false,
+          "unit": "year"
+        },
+        {
+          "name": "real_wages_index",
+          "label": "Real Wages (Average 1899–1908=100)",
+          "series_id": "cd.t11.s02",
+          "kind": "transcribed",
+          "dtype": "number",
+          "nullable": false,
+          "unit": "index points",
+          "base_period": "1899–1908 mean"
+        },
+        {
+          "name": "business_annals_note",
+          "label": "Business Annals (Abbreviated)",
+          "series_id": "cd.t11.s04",
+          "kind": "transcribed",
+          "dtype": "string",
+          "nullable": true,
+          "unit": "not applicable (text)"
+        },
+        {
+          "name": "value_product_per_worker_index",
+          "label": "Value Product Unit Labor (Average 1899–1908=100)",
+          "series_id": "cd.t11.s01",
+          "kind": "reconstructed",
+          "dtype": "number",
+          "formula": "Copy Table X, already based on 1899–1908 mean",
+          "unit": "index points",
+          "base_period": "1899–1908 mean"
+        },
+        {
+          "name": "real_wages_deviation_from_productivity_pct",
+          "label": "Per Cent Deviation",
+          "series_id": "cd.t11.s03",
+          "kind": "reconstructed",
+          "dtype": "number",
+          "formula": "100 * (wages - productivity) / productivity",
+          "unit": "percent"
+        }
+      ]
+    }
+  ]
+}
